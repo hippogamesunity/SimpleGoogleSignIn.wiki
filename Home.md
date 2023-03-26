@@ -21,25 +21,25 @@ The asset provides Google sign-in with OAuth 2.0 on Desktop (Windows / Mac), Uni
 	- Get user info (OpenID, name, email) using access token with UnityWebRequest
 
 ### Preconditions:
-* For Universal Windows Platform: navigate to [Player Settings / Publishing Settings] and set "Protocol" (it MUST contain a period symbol, for example "myapp.uwp"), then enable "InternetClient" in [Capabilities]
+* For Universal Windows Platform: navigate to `Player Settings / Publishing Settings` and set `Protocol` (it MUST contain a period symbol, for example "myapp.uwp"), then enable `InternetClient` in [Capabilities]
 
 ### Setup steps:
 1) Visit https://console.cloud.google.com/apis/credentials
 2) Create a new app if needed
 3) Create OAuth client ID
-	* For Windows and Mac: select "Desktop app"
-	* For Universal Windows Platform: select "iOS" (it's not a typo) and fill "Bundle ID" with your app "Protocol" (see Preconditions)
-	* For WebGL select "Web application" and provide "Authorized JavaScript origins" and "Authorized redirect URIs" (they are URLs of your published app, for testing local builds set "http://localhost" and "http://localhost:PORT/",  set a correct port after each [Build And Run])		
-4) Copy "Client ID"
-	* For Windows and Mac: copy "Client secret" as well
+	* For Windows and Mac: select `Desktop app`
+	* For Universal Windows Platform: select `iOS` (it's not a typo) and fill "Bundle ID" with your app "Protocol" (see Preconditions)
+	* For WebGL select `Web application` and provide "Authorized JavaScript origins" and "Authorized redirect URIs" (they are URLs of your published app, for testing local builds set "http://localhost" and "http://localhost:PORT/",  set a correct port after each [Build And Run])		
+4) Copy `Client ID`
+	* For Windows and Mac: copy `Client secret` as well
 	
 ### Usage:
 1) Check our Example scene and C# code of Example.cs
-2) Call GoogleAuth.Auth
-	* For Windows and Mac: pass "Client ID" and "Client secret"
-	* For Universal Windows Platform: pass "Client ID" and "Protocol"
-	* For WebGL: pass "Client ID" only
-3) Set AuthCallback as the last argument for GoogleAuth.Auth
+2) Call `GoogleAuth.Auth`
+	* For Windows and Mac: pass `Client ID` and `Client secret`
+	* For Universal Windows Platform: pass "Client ID" and `Protocol`
+	* For WebGL: pass `Client ID` only
+3) Set `AuthCallback` as the last argument for `GoogleAuth.Auth`
 4) Build and test
 
 ### Notes:
