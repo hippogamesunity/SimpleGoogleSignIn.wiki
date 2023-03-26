@@ -20,7 +20,7 @@ The asset provides Google sign-in with OAuth 2.0 on Desktop (Windows / Mac), Uni
 	- Get user info (OpenID, name, email) using access token with UnityWebRequest
 
 ### Preconditions:
-* For Universal Windows Platform: navigate to `Player Settings / Publishing Settings` and set `Protocol` (it MUST contain a period symbol, for example "myapp.uwp"), then enable `Capabilities / InternetClient`
+* For Universal Windows Platform: navigate to `Player Settings / Publishing Settings` and set `Protocol` (it MUST contain a period symbol, for example "google.auth"), then enable `Capabilities / InternetClient`
 
 ### Setup steps:
 1) Visit https://console.cloud.google.com/apis/credentials
