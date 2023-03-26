@@ -1,4 +1,4 @@
-### Welcome to the Simple Google Sign-In wiki!
+### Welcome to Simple Google Sign-In wiki!
 The asset provides Google sign-in with OAuth 2.0 for Desktop (Windows / Mac), Universal Windows Platform and WebGL apps made with Unity. Mobile platforms (Android / iOS) are not supported, but planned.
 
 ### Understanding how it works:
