@@ -7,18 +7,18 @@ The asset provides Google sign-in with OAuth 2.0 on Desktop (Windows / Mac), Uni
 	- Request auth code with loopback to localhost
 	- Receive auth code by listening localhost using System.Net.HttpListener
 	- Exchange auth code for access token using UnityWebRequest
-	- Get user info (OpenID, name, email) using access token using UnityWebRequest
+	- Get user info (OpenID, name, email) using access token with UnityWebRequest
 
 * For Universal Windows Platform:
 	- Request auth code with redirecting to the app using deep linking
 	- Receive auth code by handling Application.deepLinkActivated
 	- Exchange auth code for access token using UnityWebRequest
-	- Get user info (OpenID, name, email) using access token using UnityWebRequest
+	- Get user info (OpenID, name, email) using access token with UnityWebRequest
 
 * For WebGL:
 	- Request access token with redirecting by URL (the app will be launched in a new browser tab)
 	- Get access token from Application.absoluteURL
-	- Get user info (OpenID, name, email) using access token using UnityWebRequest
+	- Get user info (OpenID, name, email) using access token with UnityWebRequest
 
 ### Preconditions:
 * For Universal Windows Platform: navigate to [Player Settings / Publishing Settings] and set "Protocol" (it MUST contain a period symbol, for example "myapp.uwp"), then enable "InternetClient" in [Capabilities]
