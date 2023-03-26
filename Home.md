@@ -49,3 +49,4 @@ The asset provides Google sign-in with OAuth 2.0 on Desktop (Windows / Mac), Uni
 ### Links:
 * For Desktop: https://developers.google.com/identity/protocols/oauth2/native-app
 * For WebGL: https://developers.google.com/identity/protocols/oauth2/javascript-implicit-flow
+* Samples: https://github.com/googlesamples/oauth-apps-for-windows
