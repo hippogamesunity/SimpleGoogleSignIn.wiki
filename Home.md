@@ -1,5 +1,4 @@
 ### Welcome to the SimpleGoogleSignIn wiki!
-
 The asset provides Google sign-in with OAuth 2.0 on Desktop (Windows / Mac), Universal Windows Platform and WebGL.
 
 ### Understanding how it works:
