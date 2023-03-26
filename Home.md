@@ -2,12 +2,12 @@ Welcome to the SimpleGoogleSignIn wiki!
 
 The asset provides Google sign-in with OAuth 2.0 on Desktop (Windows / Mac), Universal Windows Platform and WebGL.
 
-Understanding how it works:
+### Understanding how it works:
 * For Windows and Mac
-	1. Request auth code with loopback to localhost
-	2. Receive auth code by listening localhost using System.Net.HttpListener
-	3. Exchange auth code for access token using UnityWebRequest
-	4. Get user info (OpenID, name, email) using access token using UnityWebRequest
+	1) Request auth code with loopback to localhost
+	2) Receive auth code by listening localhost using System.Net.HttpListener
+	3) Exchange auth code for access token using UnityWebRequest
+	4) Get user info (OpenID, name, email) using access token using UnityWebRequest
 
 * For Universal Windows Platform:
 	1) Request auth code with redirecting to the app using deep linking
@@ -20,10 +20,10 @@ Understanding how it works:
 	2) Get access token from Application.absoluteURL
 	3) Get user info (OpenID, name, email) using access token using UnityWebRequest
 
-Preconditions:
+### Preconditions:
 	* For Universal Windows Platform: navigate to [Player Settings / Publishing Settings] and set "Protocol" (it MUST contain a period symbol, for example "myapp.uwp"), then enable "InternetClient" in [Capabilities]
 
-Setup steps:
+### Setup steps:
 1) Visit https://console.cloud.google.com/apis/credentials
 2) Create a new app if needed
 3) Create OAuth client ID
@@ -33,7 +33,7 @@ Setup steps:
 4) Copy "Client ID"
 	* For Windows and Mac: copy "Client secret" as well
 	
-Usage:
+### Usage:
 1) Check our Example scene and C# code of Example.cs
 2) Call GoogleAuth.Auth
 	* For Windows and Mac: pass "Client ID" and "Client secret"
@@ -42,10 +42,10 @@ Usage:
 3) Set AuthCallback as the last argument for GoogleAuth.Auth
 4) Build and test
 
-Notes:
-	* Mobile support is planned and depends on your reviews
-	* Google OpenID is not the same as Play Games ID (Google Play Game Services), but they both have the same user email
+### Notes:
+* Mobile support is planned and depends on your reviews
+* Google OpenID is not the same as Play Games ID (Google Play Game Services), but they both have the same user email
 
-Links:
-	For Desktop: https://developers.google.com/identity/protocols/oauth2/native-app
-	For WebGL: https://developers.google.com/identity/protocols/oauth2/javascript-implicit-flow
+### Links:
+* For Desktop: https://developers.google.com/identity/protocols/oauth2/native-app
+* For WebGL: https://developers.google.com/identity/protocols/oauth2/javascript-implicit-flow
