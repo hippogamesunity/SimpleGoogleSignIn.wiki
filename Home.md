@@ -44,6 +44,7 @@ The asset provides Google sign-in with OAuth 2.0 on Desktop (Windows / Mac), Uni
 ### Notes:
 * Mobile support is planned and depends on your reviews
 * Google OpenID is not the same as Play Games ID (Google Play Game Services), but they both have the same user email
+* Don't use default client IDs that come with the asset in production, they are for test purposes only and can be disabled/blocked
 
 ### Links:
 * For Desktop: https://developers.google.com/identity/protocols/oauth2/native-app
