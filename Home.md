@@ -34,7 +34,7 @@ The asset provides Google sign-in with OAuth 2.0 on Desktop (Windows / Mac), Uni
 	* For Windows and Mac: copy `Client secret` as well
 	
 ### Usage:
-1) Check our Example scene and C# code of Example.cs
+1) Check our `Example` scene and C# code of `Example.cs`
 2) Call `GoogleAuth.Auth`
 	* For Windows and Mac: pass `Client ID` and `Client secret`
 	* For Universal Windows Platform: pass "Client ID" and `Protocol`
