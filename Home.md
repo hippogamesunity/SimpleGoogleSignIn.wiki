@@ -29,7 +29,7 @@ The asset provides Google sign-in with OAuth 2.0 on Desktop (Windows / Mac), Uni
 3) Create OAuth client ID
 	* For Windows and Mac: select "Desktop app"
 	* For Universal Windows Platform: select "iOS" (it's not a typo) and fill "Bundle ID" with your app "Protocol" (see Preconditions)
-	* For WebGL select "Web application" and provide "Authorized JavaScript origins" and "Authorized redirect URIs" (it's an URL of your published app, for testing local builds set "http://localhost" and "http://localhost:PORT/",  set a correct port after each [Build And Run])		
+	* For WebGL select "Web application" and provide "Authorized JavaScript origins" and "Authorized redirect URIs" (they are URLs of your published app, for testing local builds set "http://localhost" and "http://localhost:PORT/",  set a correct port after each [Build And Run])		
 4) Copy "Client ID"
 	* For Windows and Mac: copy "Client secret" as well
 	
