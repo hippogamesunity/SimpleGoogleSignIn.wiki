@@ -3,11 +3,11 @@ Welcome to the SimpleGoogleSignIn wiki!
 The asset provides Google sign-in with OAuth 2.0 on Desktop (Windows / Mac), Universal Windows Platform and WebGL.
 
 Understanding how it works:
-	* For Windows and Mac
-		1) Request auth code with loopback to localhost
-		2) Receive auth code by listening localhost using System.Net.HttpListener
-		3) Exchange auth code for access token using UnityWebRequest
-		4) Get user info (OpenID, name, email) using access token using UnityWebRequest
+* For Windows and Mac
+1. Request auth code with loopback to localhost
+2. Receive auth code by listening localhost using System.Net.HttpListener
+3. Exchange auth code for access token using UnityWebRequest
+4. Get user info (OpenID, name, email) using access token using UnityWebRequest
 
 	* For Universal Windows Platform:
 		1) Request auth code with redirecting to the app using deep linking
