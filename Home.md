@@ -10,10 +10,10 @@ The asset provides Google sign-in with OAuth 2.0 on Desktop (Windows / Mac), Uni
 	- Get user info (OpenID, name, email) using access token using UnityWebRequest
 
 * For Universal Windows Platform:
-	1) Request auth code with redirecting to the app using deep linking
-	2) Receive auth code by handling Application.deepLinkActivated
-	3) Exchange auth code for access token using UnityWebRequest
-	4) Get user info (OpenID, name, email) using access token using UnityWebRequest
+	- Request auth code with redirecting to the app using deep linking
+	- Receive auth code by handling Application.deepLinkActivated
+	- Exchange auth code for access token using UnityWebRequest
+	- Get user info (OpenID, name, email) using access token using UnityWebRequest
 
 * For WebGL:
 	1) Request access token with redirecting by URL (the app will be launched in a new browser tab)
