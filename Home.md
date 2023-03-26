@@ -42,8 +42,8 @@ The asset provides Google sign-in with OAuth 2.0 on Desktop (Windows / Mac), Uni
 4) Build and test
 
 ### Next steps (extend the asset by yourself):
-* You may want to save access token for further use, please refer to `TokenExchangeResponse` and uncomment all properties
-* Check `expires_in` and request a new token with `refresh_token`
+* You may want to save access tokens for further use, please refer to `TokenExchangeResponse` and uncomment all properties
+* Check `expires_in` and request a new access token with `refresh_token`
 
 ### Notes:
 * Mobile support is planned and depends on your reviews
