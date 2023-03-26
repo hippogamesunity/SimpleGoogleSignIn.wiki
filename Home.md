@@ -16,9 +16,9 @@ The asset provides Google sign-in with OAuth 2.0 on Desktop (Windows / Mac), Uni
 	- Get user info (OpenID, name, email) using access token using UnityWebRequest
 
 * For WebGL:
-	1) Request access token with redirecting by URL (the app will be launched in a new browser tab)
-	2) Get access token from Application.absoluteURL
-	3) Get user info (OpenID, name, email) using access token using UnityWebRequest
+	- Request access token with redirecting by URL (the app will be launched in a new browser tab)
+	- Get access token from Application.absoluteURL
+	- Get user info (OpenID, name, email) using access token using UnityWebRequest
 
 ### Preconditions:
 * For Universal Windows Platform: navigate to [Player Settings / Publishing Settings] and set "Protocol" (it MUST contain a period symbol, for example "myapp.uwp"), then enable "InternetClient" in [Capabilities]
