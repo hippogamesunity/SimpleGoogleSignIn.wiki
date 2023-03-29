@@ -36,9 +36,9 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 
 ### Preconditions:
 * For Android, iOS, UWP: Enable deep linking as described in Unity [documentation](https://docs.unity3d.com/Manual/deep-linking.html)
-* For Android: create AndroidManifest.xml in `Assets > Plugins > Android`, set scheme only like `<data android:scheme="google.auth" />`
-* For iOS: navigate to `Player Settings / Other / Configuration` and add your custom URL scheme to `Supported URL schemes`, for example "google.auth"
-* For Universal Windows Platform: navigate to `Player Settings / Publishing Settings` and set `Protocol` (it MUST contain a period symbol, for example "google.auth"), then enable `InternetClient` in `Capabilities`
+* For Android: create AndroidManifest.xml in `Assets/Plugins/Android`, set scheme only like `<data android:scheme="google.auth" />`
+* For iOS: navigate to `Player Settings > Other > Configuration` and add your custom URL scheme to `Supported URL schemes`, for example "google.auth"
+* For Universal Windows Platform: navigate to `Player Settings > Publishing Settings` and set `Protocol` (it MUST contain a period symbol, for example "google.auth"), then enable `InternetClient` in `Capabilities`
 
 ### Setup steps:
 1) Visit https://console.cloud.google.com/apis/credentials
