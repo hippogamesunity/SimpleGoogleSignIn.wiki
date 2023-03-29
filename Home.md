@@ -44,7 +44,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 1) Visit https://console.cloud.google.com/apis/credentials
 2) Create a new app if needed
 3) Create OAuth client ID
-	* For Android, iOS, UWP: select `iOS` (it's not a typo) and fill `Bundle ID` with your app `Custom URL scheme` or `Protocol` (see Preconditions)
+	* For Android, iOS, UWP: select `iOS` (for all 3 plarforms, it's not a typo) and fill `Bundle ID` with your app `Custom URL scheme` or `Protocol` (see Preconditions)
 	* For Windows and Mac: select `Desktop app`
 	* For WebGL select `Web application` and provide "Authorized JavaScript origins" and "Authorized redirect URIs" (they are URLs of your published app, for testing local builds set "http://localhost" and "http://localhost:PORT/",  set a correct port after each [Build And Run])		
 4) Copy `Client ID`
