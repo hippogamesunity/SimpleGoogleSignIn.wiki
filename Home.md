@@ -53,8 +53,8 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 ### Usage:
 1) Check our `Example` scene and C# code of `Example.cs`
 2) Call `GoogleAuth.Auth`
+	* For Android, iOS, UWP: pass `Client ID` and `Custom URL scheme` (or `Protocol`)
 	* For Windows and Mac: pass `Client ID` and `Client secret`
-	* For Universal Windows Platform: pass `Client ID` and `Protocol`
 	* For WebGL: pass `Client ID` only
 3) Set `AuthCallback` as the last argument for `GoogleAuth.Auth`
 4) Build and test
