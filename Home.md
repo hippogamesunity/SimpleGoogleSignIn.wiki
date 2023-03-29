@@ -2,7 +2,7 @@
 The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac, Universal Windows Platform (UWP) and WebGL apps made with Unity.
 
 ### Benefits
-* Cross-platform sign-in for cross-platform games / apps
+* Cross-platform user auth for cross-platform games / apps
 * No plugins, not 3rd party libs, no dependencies
 * No impact to build size
 * More security for client-server apps (get access token on a client, get all user data on a server to avoid tampering)
