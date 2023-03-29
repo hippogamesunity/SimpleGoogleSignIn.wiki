@@ -8,8 +8,8 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 * More security for client-server apps (get access token on a client, get all user data on a server to avoid tampering)
 
 ### Alternatives
-* `Sign in with Play Games` for Android (a part of Google Play Game Services, difficult to setup, super massive with a lot of dependencies, you can't get user email anymore in last versions)
-* `Sign in with Apple` for iOS (native, but there are issues with getting user emails)
+* `Sign-in with Play Games` for Android (a part of Google Play Game Services, difficult to setup, super massive with a lot of dependencies, you can't get user email anymore in last versions)
+* `Sign-in with Apple` for iOS (native, but there are issues with getting user emails)
 * 3rd party SDK for other platforms
 
 ### Understanding how it works:
