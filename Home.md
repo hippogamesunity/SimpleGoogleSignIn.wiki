@@ -1,6 +1,17 @@
 ### Welcome to Simple Google Sign-In wiki!
 The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac, Universal Windows Platform (UWP) and WebGL apps made with Unity.
 
+### Benefits
+* Cross-platform sign-in for cross-platform games / apps
+* No plugins, not 3rd party libs, no dependencies
+* No impact to build size
+* More security for client-server apps (get access token on a client, get all user data on a server to avoid tampering)
+
+### Alternatives
+* Sign-in with Google Play Game Services for Android (difficult to setup, super massive with a lot of dependencies, you can't get user email anymore in last versions)
+* Sign-in with Apple for iOS (native, but there are some issues with getting user emails)
+* 3rd party SDK for other platforms
+
 ### Understanding how it works:
 * For Android, iOS, Universal Windows Platform:
 	- Request auth code with redirecting to the app using deep linking
@@ -20,8 +31,8 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 	- Get user info (OpenID, name, email) using access token with UnityWebRequest
 
 ### Terminology:
-* _Custom URL scheme_ is the first part of an URL before ":", for example "google.auth:/oauth2callback". It's the way how _deep linking_ works when your app is launched by URL redirecting. The second part of an URL is _path_. Note that the path should begin with a single slash, which is different from regular HTTP URLs.
-* _Protocol_ is the same thing as _Custom URL scheme_ for Universal Windows Platform.
+* `Custom URL scheme` is the first part of an URL before ":", for example "google.auth:/oauth2callback". It's the way how _deep linking_ works when your app is launched by URL redirecting. The second part of an URL is _path_. Note that the path should begin with a single slash, which is different from regular HTTP URLs.
+* `Protocol` for Universal Windows Platform is the same thing as `Custom URL scheme` for Android and iOS.
 
 ### Preconditions:
 * For Android, iOS, UWP: Enable deep linking as described in Unity [documentation](https://docs.unity3d.com/Manual/deep-linking.html)
@@ -33,7 +44,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 1) Visit https://console.cloud.google.com/apis/credentials
 2) Create a new app if needed
 3) Create OAuth client ID
-	* For Android, iOS, UWP: select `iOS` (it's not a typo) and fill `Bundle ID` with your app _Custom URL scheme_ or `Protocol` (see Preconditions)
+	* For Android, iOS, UWP: select `iOS` (it's not a typo) and fill `Bundle ID` with your app `Custom URL scheme` or `Protocol` (see Preconditions)
 	* For Windows and Mac: select `Desktop app`
 	* For WebGL select `Web application` and provide "Authorized JavaScript origins" and "Authorized redirect URIs" (they are URLs of your published app, for testing local builds set "http://localhost" and "http://localhost:PORT/",  set a correct port after each [Build And Run])		
 4) Copy `Client ID`
@@ -43,7 +54,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 1) Check our `Example` scene and C# code of `Example.cs`
 2) Call `GoogleAuth.Auth`
 	* For Windows and Mac: pass `Client ID` and `Client secret`
-	* For Universal Windows Platform: pass "Client ID" and `Protocol`
+	* For Universal Windows Platform: pass `Client ID` and `Protocol`
 	* For WebGL: pass `Client ID` only
 3) Set `AuthCallback` as the last argument for `GoogleAuth.Auth`
 4) Build and test
@@ -51,11 +62,12 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 ### Next steps (extend the asset by yourself):
 * You may want to save access tokens for further use, please refer to `TokenExchangeResponse` and uncomment all properties
 * Check `expires_in` and request a new access token with `refresh_token`
+* If you have the backend (server-side), send access tokens and get user info on it (to avoid tapmering user data when sending from a client to your server)
 
 ### Notes:
-* Mobile support is planned and depends on your reviews
 * Google OpenID is not the same as Play Games ID (Google Play Game Services), but they both have the same user email
 * Don't use default client IDs that come with the asset in production, they are for test purposes only and can be disabled/blocked
+* You can use the same client ID for Android, iOS and UWP
 
 ### Links:
 * For Desktop: https://developers.google.com/identity/protocols/oauth2/native-app
