@@ -3,7 +3,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 
 ### Benefits
 * Cross-platform user auth for cross-platform games and apps
-* No plugins, not 3rd party libs, no dependencies
+* No plugins, no 3rd party libs, no dependencies
 * No impact to build size
 * More security for client-server apps (get access token on a client, get all user data on a server to avoid tampering)
 
