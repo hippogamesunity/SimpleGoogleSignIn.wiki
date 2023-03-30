@@ -19,7 +19,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 	- Exchange auth code for access token using UnityWebRequest
 	- Get user info (OpenID, name, email) using access token with UnityWebRequest
 
-* For Windows and Mac
+* For Windows and Mac:
 	- Request auth code with loopback to localhost
 	- Receive auth code by listening localhost using System.Net.HttpListener
 	- Exchange auth code for access token using UnityWebRequest
