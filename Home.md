@@ -69,7 +69,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 * Don't use default client IDs that come with the asset in production, they are for test purposes only and can be disabled/blocked
 * You can use the same client ID for Android, iOS and UWP
 
-### Links:
+### Links
 * For Mobile & Desktop: https://developers.google.com/identity/protocols/oauth2/native-app
 * For WebGL: https://developers.google.com/identity/protocols/oauth2/javascript-implicit-flow
 * Samples: https://github.com/googlesamples/oauth-apps-for-windows
