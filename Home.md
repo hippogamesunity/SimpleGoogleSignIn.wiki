@@ -12,35 +12,35 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 * `Sign-in with Apple` for iOS (native, but there are issues with getting user emails)
 * 3rd party SDK for other platforms
 
-### Understanding how it works:
+### Understanding how it works
 * For Android, iOS, Universal Windows Platform:
 	- Request auth code with redirecting to the app using deep linking
 	- Receive auth code by handling Application.deepLinkActivated
 	- Exchange auth code for access token using UnityWebRequest
 	- Get user info (OpenID, name, email) using access token with UnityWebRequest
 
-* For Windows and Mac:
+* For Windows and Mac
 	- Request auth code with loopback to localhost
 	- Receive auth code by listening localhost using System.Net.HttpListener
 	- Exchange auth code for access token using UnityWebRequest
 	- Get user info (OpenID, name, email) using access token with UnityWebRequest
 
-* For WebGL:
+* For WebGL
 	- Request access token with redirecting by URL (the app will be launched in a new browser tab)
 	- Get access token from Application.absoluteURL
 	- Get user info (OpenID, name, email) using access token with UnityWebRequest
 
-### Terminology:
+### Terminology
 * `Custom URL scheme` is the first part of an URL before `:`, for example "google.auth:/oauth2callback". It's the way how _deep linking_ works when your app is launched by URL redirecting. The second part of an URL is _path_. Note that the path should begin with a single slash, which is different from regular HTTP URLs.
 * `Protocol` for Universal Windows Platform is the same thing as `Custom URL scheme` for Android and iOS.
 
-### Preconditions:
+### Preconditions
 * For Android, iOS, UWP: Enable deep linking as described in Unity [documentation](https://docs.unity3d.com/Manual/deep-linking.html)
 * For Android: create AndroidManifest.xml in `Assets/Plugins/Android`, set scheme only like `<data android:scheme="google.auth" />` (you can use `AndroidManifestExample.xml` from the asset)
 * For iOS: navigate to `Player Settings > Other > Configuration` and add your custom URL scheme to `Supported URL schemes`, for example "google.auth"
 * For Universal Windows Platform: navigate to `Player Settings > Publishing Settings` and set `Protocol` (it MUST contain a period symbol, for example "google.auth"), then enable `InternetClient` in `Capabilities`
 
-### Setup steps:
+### Setup steps
 1) Visit https://console.cloud.google.com/apis/credentials
 2) Create a new app if needed
 3) Create OAuth client ID
@@ -50,7 +50,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 4) Copy `Client ID`
 	* For Windows and Mac: copy `Client secret` as well
 	
-### Usage:
+### Usage
 1) Check our `Example` scene and C# code of `Example.cs`
 2) Call `GoogleAuth.Auth`
 	* For Android, iOS, UWP: pass `Client ID` and `Custom URL scheme` (or `Protocol`)
@@ -64,7 +64,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 * Check `expires_in` and request a new access token with `refresh_token`
 * If you have the backend (server-side), send access tokens and get user info on it (to avoid tapmering user data when sending from a client to your server)
 
-### Notes:
+### Notes
 * Google OpenID is not the same as Play Games ID (Google Play Game Services), but they both have the same user email
 * Don't use default client IDs that come with the asset in production, they are for test purposes only and can be disabled/blocked
 * You can use the same client ID for Android, iOS and UWP
