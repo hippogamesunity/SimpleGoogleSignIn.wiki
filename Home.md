@@ -36,7 +36,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 
 ### Preconditions
 * For Android, iOS, UWP: Enable deep linking as described in Unity [documentation](https://docs.unity3d.com/Manual/deep-linking.html)
-* Come up with your `Custom URL scheme` (or `Protocol`), in my example it is "google.auth", but it can be "myapp.auth"
+* **COME UP** with your `Custom URL scheme` (or `Protocol`), in my example it is "google.auth", but it can be "myapp.auth"
 * For Android: create AndroidManifest.xml in `Assets/Plugins/Android`, SET your `Custom URL scheme` like `<data android:scheme="google.auth" />` (you can use `AndroidManifestExample.xml` from the asset)
 * For iOS: navigate to `Player Settings > Other > Configuration` and add your `Custom URL scheme` to `Supported URL schemes`, for example "google.auth"
 * For Universal Windows Platform: navigate to `Player Settings > Publishing Settings` and set `Protocol` (it MUST contain a period symbol, for example "google.auth"), then enable `InternetClient` in `Capabilities`
@@ -45,7 +45,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 1) Visit https://console.cloud.google.com/apis/credentials
 2) Create a new app if needed
 3) Create OAuth client ID
-	* For Android, iOS, UWP: select `iOS` (for all 3 platforms, it's not a typo) and fill `Bundle ID` with your app `Custom URL scheme` or `Protocol` (see Preconditions). AGAIN, IT SHOULD BE EXACTLY `iOS` (this is the most common mistake)!
+	* For Android, iOS, UWP: select `iOS` (for all 3 platforms, it's not a typo) and fill `Bundle ID` with your app `Custom URL scheme` or `Protocol` (see Preconditions). **AGAIN, IT SHOULD BE EXACTLY** `iOS` (this is the most common mistake)!
 	* For Windows and Mac: select `Desktop app`
 	* For WebGL select `Web application` and provide "Authorized JavaScript origins" and "Authorized redirect URIs" (they are URLs of your published app, for testing local builds set "http://localhost" and "http://localhost:PORT/",  set a correct port after each [Build And Run])		
 4) Copy `Client ID`
