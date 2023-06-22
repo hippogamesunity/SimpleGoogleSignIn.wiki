@@ -31,7 +31,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 	- Get user info (OpenID, name, email) using the access token with UnityWebRequest
 
 ### Terminology
-* `Custom URL scheme` is the first part of an URL before `:`, it's used to determine an app that should be launched. The second part of an URL is `path`, it can be used to pass additional parameters to the app. For example "google.auth:/oauth2callback", "google.auth" is a scheme and "oauth2callback" is a path. It's a way how _deep linking_ works when your app is launched by URL redirecting. Note that the path should begin with a single slash, which is different from regular HTTP URLs.
+* `Custom URL scheme` is the first part of an URL before `:`, it's used to determine an app that should be launched. The second part of an URL is `path`, it can be used to pass additional parameters to the app. For example "google.auth:/oauth2callback", "google.auth" is a scheme and "/oauth2callback" is a path. It's a way how _deep linking_ works when your app is launched by URL redirecting. Note that the path should begin with a single slash, which is different from regular HTTP URLs.
 * `Protocol` for Universal Windows Platform is the same thing as `Custom URL scheme` for Android and iOS.
 
 ### Preconditions
