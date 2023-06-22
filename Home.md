@@ -14,21 +14,21 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 
 ### Understanding how it works
 * For Android, iOS, Universal Windows Platform:
-	- Request auth code with redirecting to the app using deep linking
-	- Receive auth code by handling Application.deepLinkActivated
-	- Exchange auth code for access token using UnityWebRequest
-	- Get user info (OpenID, name, email) using access token with UnityWebRequest
+	- Request an auth code with redirecting to the app using deep linking
+	- Receive the auth code by handling Application.deepLinkActivated
+	- Exchange the auth code for an access token using UnityWebRequest
+	- Get user info (OpenID, name, email) using the access token with UnityWebRequest
 
 * For Windows and Mac
-	- Request auth code with loopback to localhost
-	- Receive auth code by listening localhost using System.Net.HttpListener
-	- Exchange auth code for access token using UnityWebRequest
-	- Get user info (OpenID, name, email) using access token with UnityWebRequest
+	- Request an auth code with loopback to localhost
+	- Receive the auth code by listening localhost using System.Net.HttpListener
+	- Exchange the auth code for an access token using UnityWebRequest
+	- Get user info (OpenID, name, email) using the access token with UnityWebRequest
 
 * For WebGL
-	- Request access token with redirecting by URL (the app will be launched in a new browser tab)
-	- Get access token from Application.absoluteURL
-	- Get user info (OpenID, name, email) using access token with UnityWebRequest
+	- Request an access token with redirecting by URL (the app will be launched in a new browser tab)
+	- Get the access token from Application.absoluteURL
+	- Get user info (OpenID, name, email) using the access token with UnityWebRequest
 
 ### Terminology
 * `Custom URL scheme` is the first part of an URL before `:`, for example "google.auth:/oauth2callback". It's the way how _deep linking_ works when your app is launched by URL redirecting. The second part of an URL is _path_. Note that the path should begin with a single slash, which is different from regular HTTP URLs.
