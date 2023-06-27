@@ -1,8 +1,7 @@
 ### General steps before you start troubleshooting
 1) Create a new empty project
 2) Import the latest asset version from the Asset Store
-3) Refer to the manual and make platform specific changes
-3.1) For Android, copy AndroidManifestExample.xml to Plugins/Android/AndroidManifest.xml
+3) Refer to the manual and make platform specific changes (for Android, copy AndroidManifestExample.xml to Plugins/Android/AndroidManifest.xml)
 4) Build, run and test on a device
 
 ### Google shows errors in the sign in window
