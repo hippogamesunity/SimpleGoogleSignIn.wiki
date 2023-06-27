@@ -9,5 +9,5 @@
 ### Google shows errors in the sign in window
 Check OAuth client ID that you've created in Google Cloud
 
-### The app is not resumed/launched after signing in on Android
+### The app is not resumed/launched after I perform sign in on Android
 Refer to the manual and check AndroidManifest.xml
