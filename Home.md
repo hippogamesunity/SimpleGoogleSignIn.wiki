@@ -35,7 +35,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 * `Protocol` for Universal Windows Platform is the same thing as `Custom URL scheme` for Android and iOS.
 
 ### Preconditions
-* **COME UP** with your `Custom URL scheme` (or `Protocol`), in my example it is "google.auth", but it can be "myapp.auth" (**note** that `Custom URL scheme` (or `Protocol`) is not the same as your actual package name or bundle id). **Don't use "google.auth", create your own scheme!**
+* **COME UP** with your `Custom URL scheme` (or `Protocol`), in my example it is "google.auth", but it can be "myapp.auth" (**note** that `Custom URL scheme` (or `Protocol`) is not the same as your actual package name or bundle id). **Don't use "google.auth", create your own scheme to avoid conflicts!**
 * For Android, iOS, UWP: enable deep linking as described in Unity [documentation](https://docs.unity3d.com/Manual/deep-linking.html) or as described below
 * For Android: create `AndroidManifest.xml` inside `Assets/Plugins/Android/`, **SET** your `Custom URL scheme` inside, like `<data android:scheme="google.auth" />`. You can use `AndroidManifestExample.xml` from the asset as an example, just copy, rename and edit. **AGAIN, DON'T FORGET TO CHANGE** "google.auth" to your `Custom URL scheme`! ![AndroidManifest](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/AndroidManifest.png?raw=true)
 * For iOS: navigate to `Player Settings > Other > Configuration` and add your `Custom URL scheme` to `Supported URL schemes`, for example "google.auth"
