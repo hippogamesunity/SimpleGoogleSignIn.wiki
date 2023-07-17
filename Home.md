@@ -31,21 +31,21 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 	- Get user info (OpenID, name, email) using the access token with UnityWebRequest
 
 ### Terminology
-* `Custom URL scheme` is the first part of an URL before `:`, it's used to determine an app that should be launched. The second part of an URL is `path`, it can be used to pass additional parameters to the app. For example "google.auth:/oauth2callback", "google.auth" is a scheme and "/oauth2callback" is a path. It's the way how _deep linking_ works when your app is launched by URL redirecting. Note that the path should begin with a single slash, which is different from regular HTTP URLs.
-* `Protocol` for Universal Windows Platform is the same thing as `Custom URL scheme` for Android and iOS.
+* `Custom URI scheme` is the first part of an URL before `:`, it's used to determine an app that should be launched. The second part of an URL is `path`, it can be used to pass additional parameters to the app. For example "google.auth:/oauth2callback", "google.auth" is a scheme and "/oauth2callback" is a path. It's the way how _deep linking_ works when your app is launched by URL redirecting. Note that the path should begin with a single slash, which is different from regular HTTP URLs.
+* `Protocol` for Universal Windows Platform is the same thing as `Custom URI scheme` for Android and iOS.
 
 ### Preconditions
-* **COME UP** with your `Custom URL scheme` (or `Protocol`), in my example it is "google.auth", but it can be "myapp.auth" (**note** that `Custom URL scheme` (or `Protocol`) is not the same as your actual package name or bundle id). **Don't use "google.auth", create your own scheme to avoid conflicts!**
+* **COME UP** with your `Custom URI scheme` (or `Protocol`), in my example it is "google.auth", but it can be "myapp.auth" (**note** that `Custom URI scheme` (or `Protocol`) is not the same as your actual package name or bundle id). **Don't use "google.auth", create your own scheme to avoid conflicts!**
 * For Android, iOS, UWP: enable deep linking as described in Unity [documentation](https://docs.unity3d.com/Manual/deep-linking.html) or as described below
-* For Android: create `AndroidManifest.xml` inside `Assets/Plugins/Android/`, **SET** your `Custom URL scheme` inside, like `<data android:scheme="google.auth" />`. You can use `AndroidManifestExample.xml` from the asset as an example, just copy, rename and edit. **AGAIN, DON'T FORGET TO CHANGE** "google.auth" to your `Custom URL scheme`! ![AndroidManifest](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/AndroidManifest.png?raw=true)
-* For iOS: navigate to `Player Settings > Other > Configuration` and add your `Custom URL scheme` to `Supported URL schemes`, for example "google.auth"
+* For Android: create `AndroidManifest.xml` inside `Assets/Plugins/Android/`, **SET** your `Custom URI scheme` inside, like `<data android:scheme="google.auth" />`. You can use `AndroidManifestExample.xml` from the asset as an example, just copy, rename and edit. **AGAIN, DON'T FORGET TO CHANGE** "google.auth" to your `Custom URI scheme`! ![AndroidManifest](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/AndroidManifest.png?raw=true)
+* For iOS: navigate to `Player Settings > Other > Configuration` and add your `Custom URI scheme` to `Supported URL schemes`, for example "google.auth"
 * For Universal Windows Platform: navigate to `Player Settings > Publishing Settings` and set `Protocol` (it MUST contain a period symbol, for example "google.auth"), then enable `InternetClient` in `Capabilities`
 
 ### Setup steps
 1) Visit https://console.cloud.google.com/apis/credentials
 2) Create a new app if needed
 3) Create OAuth client ID
-	* For Android, iOS, UWP: select `iOS` (for all 3 platforms, it's not a typo) and fill `Bundle ID` with your app `Custom URL scheme` or `Protocol` (see Preconditions). **AGAIN, IT SHOULD BE EXACTLY** `iOS` (this is the most common mistake)! ![CredentialsUniversal](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsUniversal.png?raw=true)
+	* For Android, iOS, UWP: select `iOS` (for all 3 platforms, it's not a typo) and fill `Bundle ID` with your app `Custom URI scheme` or `Protocol` (see Preconditions). **AGAIN, IT SHOULD BE EXACTLY** `iOS` (this is the most common mistake)! ![CredentialsUniversal](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsUniversal.png?raw=true)
 	* For Windows and Mac: select `Desktop app` ![CredentialsDesktop](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsDesktop.png?raw=true)
 	* For WebGL select `Web application` and provide "Authorized JavaScript origins" and "Authorized redirect URIs" (they are URLs of your published app, for testing local builds set "http://localhost" and "http://localhost:PORT/",  set a correct port after each [Build And Run]) ![CredentialsWebGL](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsWebGL.png?raw=true)
 4) Copy `Client ID`
@@ -54,7 +54,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 ### Usage
 1) Check our `Example` scene and C# code of `Example.cs`
 2) Call `GoogleAuth.Auth`
-	* For Android, iOS, UWP: pass `Client ID` and `Custom URL scheme` (or `Protocol`)
+	* For Android, iOS, UWP: pass `Client ID` and `Custom URI scheme` (or `Protocol`)
 	* For Windows and Mac: pass `Client ID` and `Client secret`
 	* For WebGL: pass `Client ID` only
 3) Set `AuthCallback` as the last argument for `GoogleAuth.Auth`
