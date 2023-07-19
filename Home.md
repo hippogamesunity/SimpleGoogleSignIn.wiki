@@ -73,9 +73,10 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 4) Build and test
 
 ### Next steps (extend the asset by yourself):
-* You may want to save access tokens for further use, please refer to `TokenExchangeResponse` and uncomment all properties
+* You may want to save access tokens for further use, please refer to `TokenExchangeResponse`
 * Check `expires_in` and request a new access token with `refresh_token`
 * If you have the backend (server-side), send access tokens and get user info on it (to avoid tapmering user data when sending from a client to your server)
+* For Standalone you can modify `StandaloneTemplate.html` to edit the message "Success! Please close the browser tab and return to the app."
 
 ### Notes
 * Google OpenID is not the same as Play Games ID (Google Play Game Services), but they both have the same user email
