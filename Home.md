@@ -57,18 +57,17 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 1) Visit https://console.cloud.google.com/apis/credentials
 2) Create a new app if needed
 3) Create OAuth client ID
-	* For Android, iOS, UWP: select `iOS` (for all 3 platforms, it's not a typo) and fill `Bundle ID` with your app `Custom URI scheme` or `Protocol` (see Preconditions). **AGAIN, IT SHOULD BE EXACTLY** `iOS` (this is the most common mistake)! ![CredentialsUniversal](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsUniversal.png?raw=true)
-	* For Windows and Mac: select `Desktop app` ![CredentialsDesktop](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsDesktop.png?raw=true)
-	* For WebGL select `Web application` and provide "Authorized JavaScript origins" and "Authorized redirect URIs" (they are URLs of your published app, for testing local builds set "http://localhost" and "http://localhost:PORT/",  set a correct port after each [Build And Run]) ![CredentialsWebGL](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsWebGL.png?raw=true)
+	* For **Android, iOS, UWP**: select `iOS` (for all 3 platforms, it's not a typo) and fill `Bundle ID` with your app `Custom URI scheme` or `Protocol` (see Preconditions). **AGAIN, IT SHOULD BE EXACTLY** `iOS` (this is the most common mistake)! ![CredentialsUniversal](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsUniversal.png?raw=true)
+	* For **Windows and Mac**: select `Desktop app` ![CredentialsDesktop](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsDesktop.png?raw=true)
+	* For **WebGL** select `Web application` and provide "Authorized JavaScript origins" and "Authorized redirect URIs" (they are URLs of your published app, for testing local builds set "http://localhost" and "http://localhost:PORT/",  set a correct port after each [Build And Run]) ![CredentialsWebGL](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsWebGL.png?raw=true)
 4) Copy `Client ID`
-	* For Windows and Mac: copy `Client secret` as well
+	* For **Windows, Mac and WebGL**: copy `Client secret` as well
 	
 ### Usage
 1) Check our `Example` scene and C# code of `Example.cs`
 2) Call `GoogleAuth.Auth`
-	* For Android, iOS, UWP: pass `Client ID` and `Custom URI scheme` (or `Protocol`)
-	* For Windows and Mac: pass `Client ID` and `Client secret`
-	* For WebGL: pass `Client ID` only
+	* For **Android, iOS, UWP**: pass `Client ID` and `Custom URI scheme` (or `Protocol`)
+	* For **Windows, Mac and WebGL**: pass `Client ID` and `Client secret`
 3) Set `AuthCallback` as the last argument for `GoogleAuth.Auth`
 4) Build and test
 
