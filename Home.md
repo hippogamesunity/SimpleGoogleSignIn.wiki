@@ -32,7 +32,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 	- The app requests user data with `access token` (ID, name, email and other data according access scope defined)
 
 * For **Android, iOS, Universal Windows Platform** (these platforms support deep linking):
-	- `Redirect URI` is a deep link which activates the app and provides URI parameters
+	- `Redirect URI` is a deep link which activates the app and provides `code` in URI parameters
 
 * For **Windows, Mac and Editor** (these platforms don't support deep linking):
 	- `Redirect URI` is `http://localhost:PORT/` with a random unused port
