@@ -42,7 +42,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 	- Further workflow is the same (exchanging `code` for `access token`, requesting user data)
 
 * For **WebGL** (the platform doesn't support deep linking):
-	- `Redirect URI` is empty (not used), in this case `Authorization Middleware` will temporarily save `code` that can be further requested by the app
+	- `OAuth Redirect` to `Authorization Middleware` is used to temporary save `code`
 	- The app obtains `code` from `Authorization Middleware` with a POST request
 	- Further workflow is the same (exchanging `code` for `access token`, requesting user data)
 
