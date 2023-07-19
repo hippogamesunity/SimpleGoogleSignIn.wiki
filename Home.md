@@ -21,7 +21,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 * Google `Authorization Endpoint` is Google OAuth service where users can safely sign in.
 * `Redirect URI` is used by Google `Authorization Endpoint` to safely return data to your app (like auth codes, access tokens).
 * `OAuth Redirect` is a process of passing parameters with `Redirect URI`, it's considered to be a more secure way to transfer data.
-* `Authorization Middleware` is my implementation of an intermediary between Facebook and your app. It's used to workaround some Facebook limitations described below.
+* `Authorization Middleware` is my implementation of an intermediary between Google and your app. It's used to workaround WebGL platform limitations.
 
 ### Understanding how it works
 * General workflow:
