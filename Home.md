@@ -41,6 +41,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 	- Further workflow is the same (exchanging `code` for `access token`, requesting user data)
 
 * For WebGL (the platform doesn't support deep linking):
+	- The app requests `access token` directly (`code` exhange will be skipped)
 	- `Redirect URI` is Application.absoluteURL (i.e. the app URL on web hosting)
 	- The app is launched in a new browser tab
 	- The app obtains `access token` from Application.absoluteURL
