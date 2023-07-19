@@ -36,7 +36,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 
 * For **Windows, Mac and Editor** (these platforms don't support deep linking):
 	- `Redirect URI` is `http://localhost:PORT/` with a random unused port
-	- The app listens to localhost `System.Net.HttpListener`
+	- The app listens to localhost using `System.Net.HttpListener`
 	- The app obtains `code` and asks a user to close the browser tab and to return to the app
 	- Further workflow is the same (exchanging `code` for `access token`, requesting user data)
 
