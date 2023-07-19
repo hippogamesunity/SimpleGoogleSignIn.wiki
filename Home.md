@@ -12,27 +12,38 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 * `Sign-in with Apple` for iOS (native, but there are issues with getting user emails)
 * 3rd party SDK for other platforms
 
-### Understanding how it works
-* For Android, iOS, Universal Windows Platform:
-	- Request an auth code with redirecting to the app using deep linking
-	- Receive the auth code by handling Application.deepLinkActivated
-	- Exchange the auth code for an access token using UnityWebRequest
-	- Get user info (OpenID, name, email) using the access token with UnityWebRequest
-
-* For Windows and Mac
-	- Request an auth code with loopback to localhost
-	- Receive the auth code by listening localhost using System.Net.HttpListener
-	- Exchange the auth code for an access token using UnityWebRequest
-	- Get user info (OpenID, name, email) using the access token with UnityWebRequest
-
-* For WebGL
-	- Request an access token with redirecting by URL (the app will be launched in a new browser tab)
-	- Get the access token from Application.absoluteURL
-	- Get user info (OpenID, name, email) using the access token with UnityWebRequest
-
 ### Terminology
-* `Custom URI scheme` is the first part of an URL before `:`, it's used to determine an app that should be launched. The second part of an URL is `path`, it can be used to pass additional parameters to the app. For example "google.auth:/oauth2callback", "google.auth" is a scheme and "/oauth2callback" is a path. It's the way how _deep linking_ works when your app is launched by URL redirecting. Note that the path should begin with a single slash, which is different from regular HTTP URLs.
+* `URI` is a uniform resource identifier.
+* `URL` is a uniform resource locator. URL is the subset of URI, it identifies the web address or location of a unique resource.
+* `Custom URI scheme` is the first part of a URI before `:`, it's used to determine an app that should be activated with **deep linking**. The second part of a URI is `path`, it can be used to pass additional parameters to the app. For example, `google.auth:/oauth2callback` has `google.auth` scheme and `/oauth2callback` path. Note that `path` should begin with a single slash, which is different from regular HTTP URLs.
 * `Protocol` for Universal Windows Platform is the same thing as `Custom URI scheme` for Android and iOS.
+* `OAuth` is [Open Authorization](https://oauth.net/) protocol.
+* Google `Authorization Endpoint` is Google OAuth service where users can safely sign in.
+* `Redirect URI` is used by Google `Authorization Endpoint` to safely return data to your app (like auth codes, access tokens).
+* `OAuth Redirect` is a process of passing parameters with `Redirect URI`, it's considered to be a more secure way to transfer data.
+
+### Understanding how it works
+* General workflow:
+	- Your app navigates users to Facebook `Authorization Endpoint` using a default web browser (embedded webviews are not allowed)
+	- Users perform sign-in using their login and password (if they are not signed in already)
+	- Facebook `Authorization Endpoint` redirects users to `Redirect URI` (this can be a deep link when possible) and provides an authorization `code` to the app (as URI parameters)
+	- The app is activated and obtains `code` 
+	- The app exchanges `code` for `access token`
+	- The app requests user data with `access token` (ID, name, email and other data according access scope defined)
+
+* For **Android, iOS, Universal Windows Platform** (these platforms support deep linking):
+	- `Redirect URI` is a deep link which activates the app and provides URI parameters
+
+* For **Windows, Mac and Editor** (these platforms don't support deep linking):
+	- `Redirect URI` is localhost with a random port
+	- The app listens for localhost System.Net.HttpListener
+	- The app obtains `code` and asks a user to close the browser tab and to return to the app
+	- Further workflow is the same (exchanging `code` for `access token`, requesting user data)
+
+* For WebGL (the platform doesn't support deep linking):
+	- `Redirect URI` is Application.absoluteURL (i.e. the app URL on web hosting)
+	- The app is launched in a new browser tab
+	- The app obtains `access token` from Application.absoluteURL
 
 ### Preconditions
 * Pick your `Custom URI scheme` (or `Protocol`), in my example it is "google.auth", but it can be "myapp.auth" (**note** that `Custom URI scheme` (or `Protocol`) is not the same as your actual package name or bundle id). **Don't use "google.auth", create your own scheme to avoid conflicts!**
