@@ -73,7 +73,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 4) Build and test
 
 ### Next steps (extend the asset by yourself):
-* Remove logs for Release (`GoogleAuth.Log`)
+* Remove logs for Release in `GoogleAuth.Log`
 * You may want to save access tokens for further use, please refer to `TokenExchangeResponse`
 * Check `expires_in` and request a new access token with `refresh_token`
 * If you have the backend (server-side), send access tokens and get user info on it (to avoid tapmering user data when sending from a client to your server)
