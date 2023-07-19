@@ -59,7 +59,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 3) Create OAuth client ID
 	* For **Android, iOS, UWP**: select `iOS` (for all 3 platforms, it's not a typo) and fill `Bundle ID` with your app `Custom URI scheme` or `Protocol` (see Preconditions). **AGAIN, IT SHOULD BE EXACTLY** `iOS` (this is the most common mistake)! ![CredentialsUniversal](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsUniversal.png?raw=true)
 	* For **Windows and Mac**: select `Desktop app` ![CredentialsDesktop](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsDesktop.png?raw=true)
-	* For **WebGL** select `Web application` and provide "Authorized JavaScript origins" and "Authorized redirect URIs" (they are URLs of your published app, for testing local builds set "http://localhost" and "http://localhost:PORT/",  set a correct port after each [Build And Run]) ![CredentialsWebGL](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsWebGL.png?raw=true)
+	* For **WebGL** select `Web application` and provide "Authorized JavaScript origins" (the URL of your published app) and "Authorized redirect URIs" (`https://hippogames.dev/api/oauth/redirect`) ![CredentialsWebGL](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsWebGL.png?raw=true)
 4) Copy `Client ID`
 	* For **Windows, Mac and WebGL**: copy `Client secret` as well
 	
