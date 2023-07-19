@@ -24,9 +24,9 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 
 ### Understanding how it works
 * General workflow:
-	- Your app navigates users to Facebook `Authorization Endpoint` using a default web browser (embedded webviews are not allowed)
+	- Your app navigates users to Google `Authorization Endpoint` using a default web browser (embedded webviews are not allowed)
 	- Users perform sign-in using their login and password (if they are not signed in already)
-	- Facebook `Authorization Endpoint` redirects users to `Redirect URI` (this can be a deep link when possible) and provides an authorization `code` to the app (as URI parameters)
+	- Google  `Authorization Endpoint` redirects users to `Redirect URI` (this can be a deep link when possible) and provides an authorization `code` to the app (as URI parameters)
 	- The app is activated and obtains `code` 
 	- The app exchanges `code` for `access token`
 	- The app requests user data with `access token` (ID, name, email and other data according access scope defined)
@@ -46,11 +46,11 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 	- The app obtains `access token` from Application.absoluteURL
 
 ### Preconditions
-* Pick your `Custom URI scheme` (or `Protocol`), in my example it is "google.auth", but it can be "myapp.auth" (**note** that `Custom URI scheme` (or `Protocol`) is not the same as your actual package name or bundle id). **Don't use "google.auth", create your own scheme to avoid conflicts!**
-* For Android, iOS, UWP: enable deep linking as described in Unity [documentation](https://docs.unity3d.com/Manual/deep-linking.html) or as described below
-* For Android: create `AndroidManifest.xml` inside `Assets/Plugins/Android/`, **SET** your `Custom URI scheme` inside, like `<data android:scheme="google.auth" />`. You can use `AndroidManifestExample.xml` from the asset as an example, just copy, rename and edit. **AGAIN, DON'T FORGET TO CHANGE** "google.auth" to your `Custom URI scheme`! ![AndroidManifest](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/AndroidManifest.png?raw=true)
-* For iOS: navigate to `Player Settings > Other > Configuration` and add your `Custom URI scheme` to `Supported URL schemes`, for example "google.auth"
-* For Universal Windows Platform: navigate to `Player Settings > Publishing Settings` and set `Protocol` (it MUST contain a period symbol, for example "google.auth"), then enable `InternetClient` in `Capabilities`
+* Pick your `Custom URI scheme` (or `Protocol`). In my example it is `google.auth`, but it can be `myapp.auth` (**note** that `Custom URI scheme` is not the same as your actual package name or bundle id).
+* For **Android, iOS, UWP**: enable deep linking as described in Unity [documentation](https://docs.unity3d.com/Manual/deep-linking.html) or as described below.
+* For **Android**: create `AndroidManifest.xml` inside `Assets/Plugins/Android/`, **SET** your `Custom URI scheme` inside, like `<data android:scheme="google.auth" />`. You can use `AndroidManifestExample.xml` from the asset as an example, just copy, rename and edit. **AGAIN, DON'T FORGET TO REPLACE** `google.auth` with your `Custom URI scheme`!
+* For **iOS**: navigate to `Player Settings > Other > Configuration` and add your `Custom URI scheme` to `Supported URL schemes`.
+* For **Universal Windows Platform**: navigate to `Player Settings > Publishing Settings` and set `Protocol` (it **MUST** contain a period symbol, for example `google.auth`), then enable `InternetClient` in `Capabilities`.
 
 ### Setup steps
 1) Visit https://console.cloud.google.com/apis/credentials
