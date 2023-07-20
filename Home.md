@@ -26,7 +26,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 ### Understanding how it works
 * General workflow:
 	- Your app navigates users to Google `Authorization Endpoint` using a default web browser (embedded webviews are not allowed)
-	- Users perform sign-in using their login and password (if they are not signed in already)
+	- Users perform sign-in using their login and password
 	- Google  `Authorization Endpoint` redirects users to `Redirect URI` (this can be a deep link when possible) and provides an authorization `code` to the app (as URI parameters)
 	- The app is activated and obtains `code` 
 	- The app exchanges `code` for `access token`
