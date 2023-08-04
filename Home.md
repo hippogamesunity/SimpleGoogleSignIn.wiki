@@ -47,7 +47,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 	- Further workflow is the same (exchanging `code` for `access token`, requesting user data)
 
 ### Preconditions
-* Pick your `Custom URI scheme` (or `Protocol`). In my example it is `google.auth`, but it can be `myapp.auth` (**note** that `Custom URI scheme` is not the same as your actual package name or bundle id).
+* For **Android, iOS, UWP**: pick your `Custom URI scheme` (or `Protocol`). In my example it is `google.auth`, but it can be `myapp.auth` (**note** that `Custom URI scheme` is not the same as your actual package name or bundle id).
 * For **Android, iOS, UWP**: enable deep linking as described in Unity [documentation](https://docs.unity3d.com/Manual/deep-linking.html) or as described below.
 * For **Android**: create `AndroidManifest.xml` inside `Assets/Plugins/Android/`, **SET** your `Custom URI scheme` inside, like `<data android:scheme="google.auth" />`. You can use `AndroidManifestExample.xml` from the asset as an example, just copy, rename and edit. **AGAIN, DON'T FORGET TO REPLACE** `google.auth` with your `Custom URI scheme`!
 * For **iOS**: navigate to `Player Settings > Other > Configuration` and add your `Custom URI scheme` to `Supported URL schemes`.
