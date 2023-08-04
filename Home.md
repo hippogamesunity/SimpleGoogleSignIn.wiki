@@ -71,6 +71,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 3) Call `GoogleAuth.SignIn`
 4) Set `AuthCallback` as an argument for `GoogleAuth.SignIn`
 5) Build and test
+6) Write a review on the Asset Store :)
 
 ### Next steps (optional):
 * Remove logs for Release in `GoogleAuth.Log`
