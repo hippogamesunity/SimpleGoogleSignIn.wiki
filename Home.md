@@ -72,7 +72,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 4) Set `AuthCallback` as an argument for `GoogleAuth.SignIn`
 5) Build and test
 
-### Next steps (extend the asset by yourself):
+### Next steps (advanced use cases):
 * Remove logs for Release in `GoogleAuth.Log`
 * Save `UserInfo` to PlayerPrefs (do not call `GoogleAuth.Auth` each time on app launch)
 * Create `Sign out` button if needed (call `GoogleAuth.SignOut`)
