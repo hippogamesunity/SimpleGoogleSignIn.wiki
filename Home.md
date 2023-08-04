@@ -65,17 +65,20 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 	
 ### Usage
 1) Check our `Example` scene and C# code of `Example.cs`
-2) Call `GoogleAuth.Auth`
-	* For **Android, iOS, UWP**: pass `Client ID` and `Custom URI scheme` (or `Protocol`)
-	* For **Windows, Mac and WebGL**: pass `Client ID` and `Client secret`
-3) Set `AuthCallback` as the last argument for `GoogleAuth.Auth`
-4) Build and test
+2) Configure `Resouces/Settings.asset`
+	* For **Android, iOS, UWP**: set `Client ID` and `Custom URI scheme` (or `Protocol`)
+	* For **Windows, Mac and WebGL**: set `Client ID` and `Client secret`
+3) Call `GoogleAuth.SignIn`
+4) Set `AuthCallback` as an argument for `GoogleAuth.SignIn`
+5) Build and test
 
 ### Next steps (extend the asset by yourself):
 * Remove logs for Release in `GoogleAuth.Log`
-* You may want to save access tokens for further use, please refer to `TokenExchangeResponse`
-* Check `expires_in` and request a new access token with `refresh_token`
-* If you have the backend (server-side), send access tokens and get user info on it (to avoid tapmering user data when sending from a client to your server)
+* Save `UserInfo` to PlayerPrefs (do not call `GoogleAuth.Auth` each time on app launch)
+* Create `Sign out` button if needed (call `GoogleAuth.SignOut`)
+* Subscribe to `GoogleAuth.OnTokenResponse` event to get `TokenResponse` (alternatively, get it from `GoogleAuth.SavedAuth.TokenResponse`)
+* If you have the backend (server-side), send `TokenResponse` on it (to avoid tapmering user data when sending from a client to your server)
+* Validate `JSON Web Token (JWT)` encoded in `TokenResponse.response.id_token`
 * For Standalone, you can modify `StandaloneTemplate.html` to edit the message "Success! Please close the browser tab and return to the app."
 * For WebGL, consider deploying your own `Authorization Middleware`
 
