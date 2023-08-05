@@ -69,13 +69,13 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 	* For **Android, iOS, UWP**: set `Client ID` and `Custom URI scheme` (or `Protocol`)
 	* For **Windows, Mac and WebGL**: set `Client ID` and `Client secret`
 3) Call `GoogleAuth.SignIn`
-4) Set `AuthCallback` as an argument for `GoogleAuth.SignIn`
+4) Set `OnSignIn` callback for `GoogleAuth.SignIn` to obtain `UserInfo`
 5) Build and test
 6) Write a review on the Asset Store :)
 
 ### Next steps (optional):
 * Remove logs for Release in `GoogleAuth.Log`
-* Save `UserInfo` to PlayerPrefs (do not call `GoogleAuth.Auth` each time on app launch)
+* On the app start, check if `GoogleAuth.SavedAuth` is not NULL and then get `GoogleAuth.SavedAuth.UserInfo` (you don't need to call `GoogleAuth.SignIn` each time)
 * Create `Sign out` button if needed (call `GoogleAuth.SignOut`)
 * Subscribe to `GoogleAuth.OnTokenResponse` event to get `TokenResponse` (alternatively, get it from `GoogleAuth.SavedAuth.TokenResponse`)
 * If you have a backend (server), send `TokenResponse` to it (to avoid tapmering user data when sending from a client to your server)
