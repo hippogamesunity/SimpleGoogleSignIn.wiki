@@ -69,7 +69,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 	* For **Android, iOS, UWP**: set `Client ID` and `Custom URI scheme` (or `Protocol`)
 	* For **Windows, Mac and WebGL**: set `Client ID` and `Client secret`
 3) Call `GoogleAuth.SignIn`
-4) Set `OnSignIn` callback for `GoogleAuth.SignIn` to obtain `UserInfo`
+4) Set `OnSignIn` callback as the only argument for `GoogleAuth.SignIn` to obtain `UserInfo`
 5) Build and test
 6) Write a review on the Asset Store :)
 
