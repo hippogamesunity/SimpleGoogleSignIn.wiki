@@ -11,3 +11,6 @@ Check OAuth client ID that you've created in Google Cloud
 
 ### The app is not resumed/launched after I perform sign in on Android
 Refer to the manual and check AndroidManifest.xml
+
+### Google sign-in doesn't work from emulators
+For security reasons Google allows OAuth in trusted browsers only. Requests from embedded browsers (web views) and emulators may be blocked.
