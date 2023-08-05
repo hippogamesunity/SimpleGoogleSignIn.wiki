@@ -83,8 +83,8 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 * Subscribe to `GoogleAuth.OnTokenResponse` event to get `TokenResponse` (alternatively, get it from `GoogleAuth.SavedAuth.TokenResponse`)
 * If you have a backend (server), send `TokenResponse` to it (to avoid tapmering user data when sending from a client to your server)
 * Validate `JSON Web Token (JWT)` encoded in `TokenResponse.id_token`
-* For Standalone, you can modify `StandaloneTemplate.html` to edit the message "Success! Please close the browser tab and return to the app."
-* For WebGL, consider deploying your own `Authorization Middleware`
+* For **Standalone**, you can modify `StandaloneTemplate.html` to edit the message "Success! Please close the browser tab and return to the app."
+* For **WebGL**, consider deploying your own `Authorization Middleware`
 
 ### Can I trust to Authorization Middleware? Is it secure to use a 3rd party service?
 * `Authorization Middleware` can't exchange `code` for `access token` without knowing both `client secret` and `code verifier`. Only the app itself can exchange `code` for `access token`.
