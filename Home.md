@@ -78,7 +78,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 * If `GoogleAuth.SavedAuth` is not NULL, get `GoogleAuth.SavedAuth.UserInfo` and do not call `GoogleAuth.SignIn`
 * Create `Sign out` button if needed (call `GoogleAuth.SignOut`)
 
-### Next steps (optional):
+### Next steps (optional)
 * Remove logs for Release in `GoogleAuth.Log`
 * Subscribe to `GoogleAuth.OnTokenResponse` event to get `TokenResponse` (alternatively, get it from `GoogleAuth.SavedAuth.TokenResponse`)
 * If you have a backend (server), send `TokenResponse` to it (to avoid tapmering user data when sending from a client to your server)
