@@ -16,7 +16,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 ### Terminology
 * `URI` is a uniform resource identifier.
 * `URL` is a uniform resource locator. URL is the subset of URI, it identifies the web address or location of a unique resource.
-* `Custom URI scheme` is the first part of a URI before `:`, it's used to determine an app that should be activated with **deep linking**. The second part of a URI is `path`, it can be used to pass additional parameters to the app. For example, `google.auth:/oauth2callback` has `google.auth` scheme and `/oauth2callback` path. Note that `path` should begin with a single slash, which is different from regular HTTP URLs.
+* `Custom URI scheme` is the first part of a URI before `:`, it's used to determine an app that should be activated with **deep linking**. The second part of a URI is `path`, it can be used to pass additional parameters to the app. For example, `simple.oauth:/oauth2callback/google` has `simple.oauth` scheme and `/oauth2callback/google` path. Note that `path` should begin with a single slash, which is different from regular HTTP URLs.
 * `Protocol` for Universal Windows Platform is the same thing as `Custom URI scheme` for Android and iOS.
 * `OAuth` is [Open Authorization](https://oauth.net/) protocol.
 * Google `Authorization Endpoint` is Google OAuth service where users can safely sign in.
@@ -48,11 +48,11 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, Mac,
 	- Further workflow is the same (exchanging `code` for `access token`, requesting user data)
 
 ### Preconditions
-* For **Android, iOS, UWP**: pick your `Custom URI scheme` (or `Protocol`). In my example it is `google.auth`, but it can be `myapp.auth` (**note** that `Custom URI scheme` is not the same as your actual package name or bundle id).
+* For **Android, iOS, UWP**: pick your `Custom URI scheme` (or `Protocol`). In my example it is `simple.oauth`, but it can be `simple.oauth` (**note** that `Custom URI scheme` is not the same as your actual package name or bundle id).
 * For **Android, iOS, UWP**: enable deep linking as described in Unity [documentation](https://docs.unity3d.com/Manual/deep-linking.html) or as described below.
-* For **Android**: create `AndroidManifest.xml` inside `Assets/Plugins/Android/`, **SET** your `Custom URI scheme` inside, like `<data android:scheme="google.auth" />`. You can use `AndroidManifestExample.xml` from the asset as an example, just copy, rename and edit. **AGAIN, DON'T FORGET TO REPLACE** `google.auth` with your `Custom URI scheme`!
+* For **Android**: create `AndroidManifest.xml` inside `Assets/Plugins/Android/`, **SET** your `Custom URI scheme` inside, like `<data android:scheme="simple.oauth" />`. You can use `AndroidManifestExample.xml` from the asset as an example, just copy, rename and edit. **AGAIN, DON'T FORGET TO REPLACE** `simple.oauth` with your `Custom URI scheme`!
 * For **iOS**: navigate to `Player Settings > Other > Configuration` and add your `Custom URI scheme` to `Supported URL schemes`.
-* For **Universal Windows Platform**: navigate to `Player Settings > Publishing Settings` and set `Protocol` (it **MUST** contain a period symbol, for example `google.auth`), then enable `InternetClient` in `Capabilities`.
+* For **Universal Windows Platform**: navigate to `Player Settings > Publishing Settings` and set `Protocol` (it **MUST** contain a period symbol, for example `simple.oauth`), then enable `InternetClient` in `Capabilities`.
 
 ### Setup steps
 1) Visit https://console.cloud.google.com/apis/credentials
