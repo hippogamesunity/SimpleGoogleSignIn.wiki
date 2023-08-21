@@ -25,7 +25,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 * `Authorization Middleware` is my implementation of an intermediary between Google and your app. It's used to workaround WebGL platform limitations.
 
 ### Understanding how it works
-* General workflow:
+* Generic workflow (for platforms that support deep linking):
 	- Your app navigates users to Google `Authorization Endpoint` using a default web browser (embedded webviews are not allowed)
 	- Users perform sign-in using their login and password
 	- Google  `Authorization Endpoint` redirects users to `Redirect URI` (this can be a deep link when possible) and provides an authorization `code` to the app (as URI parameters)
@@ -33,16 +33,16 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 	- The app exchanges `code` for `access token`
 	- The app requests user data with `access token` (ID, name, email and other data according access scope defined)
 
-* For **Android, iOS, macOS and Universal Windows Platform** (platforms that support deep linking):
+* For **Android, iOS, macOS, Windows and Universal Windows Platform** (platforms that support deep linking):
 	- `Redirect URI` is a deep link which activates the app and provides `code` in URI parameters
 
-* For **Windows and Editor** (these platforms don't support deep linking):
+* Loopback flow for **Editor and Windows (optional)**:
 	- `Redirect URI` is `http://localhost:PORT/` with a random unused port
 	- The app listens to localhost using `System.Net.HttpListener`
 	- The app obtains `code` and asks a user to close the browser tab and to return to the app
 	- Further workflow is the same (exchanging `code` for `access token`, requesting user data)
 
-* For **WebGL** (the platform doesn't support deep linking):
+* Middleware flow for **WebGL** (the platform doesn't support deep linking and loopback):
 	- `OAuth Redirect` to `Authorization Middleware` is used to temporary save `code`
 	- The app obtains `code` from `Authorization Middleware` with a POST request
 	- Further workflow is the same (exchanging `code` for `access token`, requesting user data)
