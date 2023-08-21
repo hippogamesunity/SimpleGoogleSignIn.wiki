@@ -1,7 +1,7 @@
 Unity doesn't support deep linking for Windows (UNITY_STANDALONE_WIN).
 
 ### Option 1: Loopback Flow
-Redirect to localhost will be used to obtain an auth code. Users will be asked to close the browser tab and return to the app.
+Redirect to localhost will be used to obtain an auth code. After sign-in, users will be asked to close the browser tab and return to the app.
 To use this option, you must create `Desktop` credentials and set `Client Id Windows` and `Client Secret Windows` in `Settings` (leave `Custom Uri Scheme Windows` empty).
 
 ### Option 2: Deep linking workaround
