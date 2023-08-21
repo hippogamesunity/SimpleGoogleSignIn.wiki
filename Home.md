@@ -33,7 +33,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 	- The app exchanges `code` for `access token`
 	- The app requests user data with `access token` (ID, name, email and other data according access scope defined)
 
-* For **Android, iOS, macOS and Universal Windows Platform** (these platforms support deep linking):
+* For **Android, iOS, macOS and Universal Windows Platform** (platforms that support deep linking):
 	- `Redirect URI` is a deep link which activates the app and provides `code` in URI parameters
 
 * For **Windows and Editor** (these platforms don't support deep linking):
