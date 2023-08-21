@@ -48,7 +48,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 	- Further workflow is the same (exchanging `code` for `access token`, requesting user data)
 
 ### Preconditions
-* For **Android, iOS, macOS and UWP** (platforms that support deep linking): pick your `Custom URI scheme` (or `Protocol`). In my example it is `simple.oauth`, but it can be `simple.oauth` (**note** that `Custom URI scheme` is not the same as your actual package name or bundle id).
+* For **Android, iOS, macOS, Windows and UWP** (platforms that support deep linking): pick your `Custom URI scheme` (or `Protocol`). In my example it is `simple.oauth`, but it can be `simple.oauth` (**note** that `Custom URI scheme` is not the same as your actual package name or bundle id).
 * For **Android, iOS, UWP**: enable deep linking as described in Unity [documentation](https://docs.unity3d.com/Manual/deep-linking.html) or as described below.
 * For **Android**: create `AndroidManifest.xml` inside `Assets/Plugins/Android/`, **SET** your `Custom URI scheme` inside, like `<data android:scheme="simple.oauth" />`. You can use `AndroidManifestExample.xml` from the asset as an example, just copy, rename and edit. **AGAIN, DON'T FORGET TO REPLACE** `simple.oauth` with your `Custom URI scheme`!
 * For **iOS and macOS**: navigate to `Player Settings > Other > Configuration` and add your `Custom URI scheme` to `Supported URL schemes`. In Xcode, make sure that the URL scheme is added ([Register your URL scheme](https://developer.apple.com/documentation/xcode/defining-a-custom-url-scheme-for-your-app#Register-your-URL-scheme)).
@@ -58,8 +58,8 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 1) Visit https://console.cloud.google.com/apis/credentials
 2) Create a new app if needed
 3) Create OAuth client ID
-	* For **Android, iOS, macOS and UWP**: select `iOS` (for all 3 platforms, it's not a typo) and fill `Bundle ID` with your app `Custom URI scheme` or `Protocol` (see Preconditions). **AGAIN, IT SHOULD BE EXACTLY** `iOS` (this is the most common mistake)! ![CredentialsUniversal](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsUniversal.png?raw=true)
-	* For **Windows and Editor**: select `Desktop app` ![CredentialsDesktop](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsDesktop.png?raw=true)
+	* For **Android, iOS, macOS, Windows and UWP**: select `iOS` (for all 3 platforms, it's not a typo) and fill `Bundle ID` with your app `Custom URI scheme` or `Protocol` (see Preconditions). **AGAIN, IT SHOULD BE EXACTLY** `iOS` (this is the most common mistake)! ![CredentialsUniversal](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsUniversal.png?raw=true)
+	* For **Editor and Windows (optional)**: select `Desktop app` ![CredentialsDesktop](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsDesktop.png?raw=true)
 	* For **WebGL** select `Web application` and provide "Authorized JavaScript origins" (the URL of your published app) and "Authorized redirect URIs" (**SET** `Authorization Middleware` URL: `https://hippogames.dev/api/oauth/redirect`) ![CredentialsWebGL](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsWebGL.png?raw=true)
 4) Copy `Client ID`
 	* For **Windows, WebGL and Editor**: copy `Client secret` as well
