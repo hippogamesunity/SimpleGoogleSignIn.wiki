@@ -67,8 +67,8 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 ### Usage
 1) Check our `Example` scene and C# code of `Example.cs`
 2) Configure `Resources/Settings.asset`
-	* For **Android, iOS, macOS and UWP**: set `Client ID` and `Custom URI scheme` (or `Protocol`)
-	* For **Windows, WebGL and Editor**: set `Client ID` and `Client secret`
+	* For **Android, iOS, macOS, Windows and UWP**: set `Client ID` and `Custom URI scheme` (or `Protocol`)
+	* For **WebGL, Editor and Windows (optional)**: set `Client ID` and `Client secret`
 3) Call `GoogleAuth.SignIn`
 4) Create `OnSignIn` callback as the only argument for `GoogleAuth.SignIn` to obtain `UserInfo`
 5) Build and test
@@ -84,7 +84,8 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 * Subscribe to `GoogleAuth.OnTokenResponse` event to get `TokenResponse` (alternatively, get it from `GoogleAuth.SavedAuth.TokenResponse`)
 * If you have a backend (server), send `TokenResponse` to it (to avoid tapmering user data when sending from clients to your server)
 * Validate `JSON Web Token (JWT)` encoded in `TokenResponse.id_token` on your server (refer to `JWT` class for parsing and signature validation example)
-* For **Standalone**, you can modify `StandaloneTemplate.html` to edit the message "Success! Please close the browser tab and return to the app."
+* For **Editor and Windows (optional)**, you can modify `StandaloneTemplate.html` to edit the message "Success! Please close the browser tab and return to the app."
+* For **Windows**, check [Settings for Windows](https://github.com/hippogamesunity/SimpleGoogleSignIn/wiki/Settings-for-Windows)
 * For **WebGL**, consider deploying your own `Authorization Middleware`
 
 ### Can I trust to Authorization Middleware? Is it secure to use a 3rd party service?
