@@ -38,6 +38,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 	- `Redirect URI` is a deep link which activates the app and provides `code` in URI parameters
 
 * Loopback flow for **Editor and Windows (optional)**:
+	- This flow is optional for **Windows** (generic workflow is used by default)
 	- `Redirect URI` is `http://localhost:PORT/` with a random unused port
 	- The app listens to localhost using `System.Net.HttpListener`
 	- The app obtains `code` and asks a user to close the browser tab and to return to the app
