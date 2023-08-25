@@ -7,6 +7,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 * No impact to build size
 * More security for client-server apps (get an access token on a client, get all user data on a server to avoid **tampering**)
 * [JSON Web Tokens (JWT) validation](https://github.com/hippogamesunity/SimpleGoogleSignIn/wiki/JSON-Web-Tokens-(JWT)-validation)
+* [SFSafariViewController](https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller) is used on iOS (required by App Store review)
 * Deep linking for Windows (UNITY_STANDALONE_WIN)
 
 ### Alternatives
