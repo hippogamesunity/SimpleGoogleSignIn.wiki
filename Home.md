@@ -110,6 +110,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 * For security reasons Google allows OAuth in trusted browsers only. Requests from embedded browsers (web views) and emulators may be blocked.
 * When using deep linking for **Windows**, `Force Single Instance` should be enabled in `Player Settings`.
 * When using the loopback flow for **Editor and Windows (optional)**, HttpListener is blocking the main thread if `Run In Background` is unset. To avoid this, set `Run In Background` in `Player Settings`.
+* The App Store review team may reject your app with the reason "poor user experience" if you're using `Sign in with Google` as a primary user login way. Implement [Sign in with Apple](https://docs.unity.com/ugs/manual/authentication/manual/platform-signin-apple) a primary method or implement the functionality to create user accounts inside the app.
 
 ### Support
 * [FAQ & Troubleshooting](https://github.com/hippogamesunity/SimpleGoogleSignIn/wiki/FAQ-&-Troubleshooting)
