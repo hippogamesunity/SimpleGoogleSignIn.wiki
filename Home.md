@@ -5,6 +5,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 * Cross-platform user auth for cross-platform games and apps
 * No plugins, no 3rd party libs, no dependencies
 * No impact to build size
+* Get access tokens for integration with other Google services
 * More security for client-server apps (get an access token on a client, get all user data on a server to avoid **tampering**)
 * [JSON Web Tokens (JWT) validation](https://github.com/hippogamesunity/SimpleGoogleSignIn/wiki/JSON-Web-Tokens-(JWT)-validation)
 * [SFSafariViewController](https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller) is used on iOS (required by App Store review)
@@ -76,21 +77,24 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 2) Configure `Resources/Settings.asset`
 	* For **Android, iOS, macOS, Windows and UWP**: set `Client ID` and `Custom URI scheme` (or `Protocol`)
 	* For **WebGL, Editor and Windows (optional)**: set `Client ID` and `Client secret`
+	* `Check Access Scopes`
 3) Call `GoogleAuth.SignIn`
 4) Create `OnSignIn` callback as the only argument for `GoogleAuth.SignIn` to obtain `UserInfo`
 5) Build and test
 6) Write a review on the Asset Store :)
 
 ### Best practices
-* Before calling `GoogleAuth.SignIn`, check if a user is already signed in (`GoogleAuth.SavedAuth != null`)
-* If so, get `GoogleAuth.SavedAuth.UserInfo` and do not call `GoogleAuth.SignIn`
-* Create `Sign out` button if needed (call `GoogleAuth.SignOut`)
+* Call `GoogleAuth.SignIn` with `caching: true` to return cached `UserInfo`
+* Call `GoogleAuth.SignIn` with `caching: false` to request `UserInfo` from Google
+* Call `GoogleAuth.GetAccessToken` instead of `GoogleAuth.SignIn` if you need an access token only (and don't need `UserInfo`)
+* You can use `GoogleAuth.SavedAuth` to get `TokenResponse` or `UserInfo` (don't forget to check all values for null)
+* Call `GoogleAuth.SignOut` when 'Sign out` button is pressed (optional)
 * Remove debug logs in `GoogleAuth.Log` for production
 
 ### Next steps (optional)
-* Subscribe to `GoogleAuth.OnTokenResponse` event to get `TokenResponse` (alternatively, get it from `GoogleAuth.SavedAuth.TokenResponse`)
+* You can add extra access scopes in `Resources/Settings.asset`
 * If you have a backend (server), send `TokenResponse` to it (to avoid tapmering user data when sending from clients to your server)
-* Validate `JSON Web Token (JWT)` encoded in `TokenResponse.id_token` on your server (refer to `JWT` class for parsing and signature validation example)
+* Validate `JSON Web Token (JWT)` encoded in `TokenResponse.IdToken` on your server (refer to `JWT` class for parsing and signature validation example)
 * For **Editor and Windows (optional)**, you can modify `StandaloneTemplate.html` (used by the loopback flow) to edit the message "Success! Please close the browser tab and return to the app."
 * For **Windows**, check [Settings for Windows](https://github.com/hippogamesunity/SimpleGoogleSignIn/wiki/Settings-for-Windows)
 * For **WebGL**, consider deploying your own `Authorization Middleware`
