@@ -77,7 +77,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 2) Configure `Resources/Settings.asset`
 	* For **Android, iOS, macOS, Windows and UWP**: set `Client ID` and `Custom URI scheme` (or `Protocol`)
 	* For **WebGL, Editor and Windows (optional)**: set `Client ID` and `Client secret`
-	* `Check Access Scopes`
+	* Check `Access Scopes` (`openid`, `email`, `profile` are required for used auth)
 3) Call `GoogleAuth.SignIn`
 4) Create `OnSignIn` callback as the only argument for `GoogleAuth.SignIn` to obtain `UserInfo`
 5) Build and test
