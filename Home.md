@@ -91,10 +91,10 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 * Call `GoogleAuth.GetAccessToken` instead of `GoogleAuth.SignIn` if you need an access token only (and don't need `UserInfo`)
 * You can use `GoogleAuth.SavedAuth` to get `TokenResponse` or `UserInfo` (don't forget to check all values for null)
 * Call `GoogleAuth.SignOut` when 'Sign out` button is pressed (optional)
-* Remove debug logs in `GoogleAuth.Log` for production
+* Disable debug logs by setting `GoogleAuth.DebugLog = false` for production
 
 ### Next steps (optional)
-* You can add extra access scopes in `Resources/Settings.asset`
+* You can add extra access scopes in `Resources/GoogleAuthSettings.asset`
 * If you have a backend (server), send `TokenResponse` to it (to avoid tapmering user data when sending from clients to your server)
 * Validate `JSON Web Token (JWT)` encoded in `TokenResponse.IdToken` on your server (refer to `JWT` class for parsing and signature validation example)
 * For **Editor and Windows (optional)**, you can modify `StandaloneTemplate.html` (used by the loopback flow) to edit the message "Success! Please close the browser tab and return to the app."
