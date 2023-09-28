@@ -75,10 +75,11 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 
 ### Usage
 1) Check our `Example` scene and C# code of `Example.cs`
-2) Configure `Resources/Settings.asset`
+2) Configure `Resources/GoogleAuthSettings.asset`
 	* For **Android, iOS, macOS, Windows and UWP**: set `Client ID` and `Custom URI scheme` (or `Protocol`)
 	* For **WebGL, Editor and Windows (optional)**: set `Client ID` and `Client secret`
 	* Check `Access Scopes` (`openid`, `email`, `profile` are required to get `UserInfo`)
+3) Create an instance of `GoogleAuth` and pass `GoogleAuthSettings` to the constructor
 3) Call `GoogleAuth.SignIn`
 4) Create `OnSignIn` callback as the first argument for `GoogleAuth.SignIn` to obtain `UserInfo`
 5) Build and test
