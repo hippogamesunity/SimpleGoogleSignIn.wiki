@@ -69,7 +69,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 4) Copy `Client ID`
 	* For **Windows, WebGL and Editor**: copy `Client secret` as well
 
-### Selfcheck [IMPORTANT]
+### Checklist
 - [x] `Custom URI scheme` is picked, and it has a different value than `simple.oauth`
 - [x] `Custom URI scheme` is set in 3 places: [1] Google Cloud credentials (`Bundle ID`), [2] Resources/GoogleAuthSettings.asset, [3] your application manifest (AndroidManifest.xml for Android, `Supported URL schemes` for iOS, `Protocol` for UWP)
 
