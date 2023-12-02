@@ -72,6 +72,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 ### Checklist
 - [x] `Custom URI scheme` is picked, and it has a different value than `simple.oauth`
 - [x] `Custom URI scheme` is set in 3 places: [1] Google Cloud credentials (`Bundle ID`), [2] Resources/GoogleAuthSettings.asset, [3] your application manifest (AndroidManifest.xml for Android, `Supported URL schemes` for iOS, `Protocol` for UWP)
+- [x] `ClientId` is copied to Resources/GoogleAuthSettings.asset (check if you didn't paste it with **extra spaces**)
 
 ### Usage
 1) Check our `Example` scene and C# code of `Example.cs`
