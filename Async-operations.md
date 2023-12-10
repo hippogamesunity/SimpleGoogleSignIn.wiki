@@ -1,1 +1,0 @@
-You can use this asset with `async` methods. Just refer to `GoogleAuthAsync.cs` for examples.
