@@ -4,6 +4,4 @@
 * [Windows (UWP)](https://apps.microsoft.com/detail/9P7XS7VH1R3J)
 * [WebGL](https://hippogames.itch.io/pixelnetwork)
 
-Navigate: Menu/Google Drive Backup/Sign in with Google
-
-For WebGL: Account/Sign in with Google
+_Navigate: Menu/Google Drive Backup/Sign in with Google (for WebGL: Account/Sign in with Google)._
