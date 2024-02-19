@@ -1,5 +1,8 @@
-* [Android](https://play.google.com/store/apps/details?id=com.PixelStudio) (Menu/Google Drive Backup/Sign in with Google)
-* [iOS](https://apps.apple.com/app/id1404203859) (Menu/Google Drive Backup/Sign in with Google)
-* [Windows (Standalone)](https://store.steampowered.com/app/1204050) (Menu/Google Drive Backup/Sign in with Google)
-* [Windows (UWP)](https://apps.microsoft.com/detail/9P7XS7VH1R3J) (Menu/Google Drive Backup/Sign in with Google)
-* [WebGL](https://hippogames.itch.io/pixelnetwork) (Account/Sign in with Google)
+* [Android](https://play.google.com/store/apps/details?id=com.PixelStudio)
+* [iOS](https://apps.apple.com/app/id1404203859)
+* [Windows (Standalone)](https://store.steampowered.com/app/1204050)
+* [Windows (UWP)](https://apps.microsoft.com/detail/9P7XS7VH1R3J)
+* [WebGL](https://hippogames.itch.io/pixelnetwork)
+
+Navigate: Menu/Google Drive Backup/Sign in with Google
+For WebGL: Account/Sign in with Google
