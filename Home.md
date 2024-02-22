@@ -58,6 +58,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 * For **iOS and macOS**: navigate to `Player Settings > Other > Configuration` and add your `Custom URI scheme` to `Supported URL schemes`. In Xcode, make sure that the URL scheme is added ([Register your URL scheme](https://developer.apple.com/documentation/xcode/defining-a-custom-url-scheme-for-your-app#Register-your-URL-scheme)).
 * For **Universal Windows Platform**: navigate to `Player Settings > Publishing Settings` and set `Protocol` (it **MUST** contain a period symbol, for example `simple.oauth`), then enable `InternetClient` in `Capabilities`.
 * For **Windows**: refer to [Settings for Windows](https://github.com/hippogamesunity/SimpleGoogleSignIn/wiki/Settings-for-Windows) section
+* For **Editor**: Set `Allow downloads over HTTP = Always allowed` (Unity 2022+)
 
 ### Setup steps
 1) Visit https://console.cloud.google.com/apis/credentials
