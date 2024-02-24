@@ -104,7 +104,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 * For **WebGL**, consider deploying your own `Authorization Middleware`
 * You can use this asset with `async` methods, just refer to `GoogleAuthAsync.cs` for examples
 
-### Can I trust to Authorization Middleware? Is it secure to use a 3rd party service?
+### Can I trust Authorization Middleware? Is it secure to use a 3rd party service?
 * `Authorization Middleware` can't exchange `code` for `access token` without knowing both `client secret` and `code verifier`. Only the app itself can exchange `code` for `access token`.
 * You can implement your own trusted  `Authorization Middleware`. Please feel free to request ASP.NET source codes from me.
 * You can hire me to setup your own trusted `Authorization Middleware`.
