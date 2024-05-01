@@ -69,6 +69,10 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 	* For **WebGL** select `Web application` and provide "Authorized JavaScript origins" (the URL of your published app) and "Authorized redirect URIs" (**SET** `Authorization Middleware` URL: `https://hippogames.dev/api/oauth/redirect`) ![CredentialsWebGL](https://github.com/hippogamesunity/SimpleGoogleSignIn/blob/main/Screenshots/CredentialsWebGL.png?raw=true)
 4) Copy `Client ID` (check if you didn't copy it with extra spaces)
 	* For **Windows, WebGL and Editor**: copy `Client secret` as well
+5) Configure `Resources/GoogleAuthSettings.asset`
+	* For **Android, iOS, macOS, Windows and UWP**: set `Client ID` and `Custom URI scheme` (or `Protocol`)
+	* For **WebGL, Editor and Windows (optional)**: set `Client ID` and `Client secret`
+	* Check `Access Scopes` (`openid`, `email`, `profile` are required to get `UserInfo`)
 
 ### Checklist
 - [x] `Custom URI scheme` is picked, and it has a different value than `simple.oauth`
@@ -77,12 +81,8 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 
 ### Usage
 1) Check our `Example` scene and C# code of `Example.cs`
-2) Configure `Resources/GoogleAuthSettings.asset`
-	* For **Android, iOS, macOS, Windows and UWP**: set `Client ID` and `Custom URI scheme` (or `Protocol`)
-	* For **WebGL, Editor and Windows (optional)**: set `Client ID` and `Client secret`
-	* Check `Access Scopes` (`openid`, `email`, `profile` are required to get `UserInfo`)
-3) Create an instance of `GoogleAuth` and pass `GoogleAuthSettings` to the constructor
-3) Create a new instance of `GoogleAuth` and call `GoogleAuth.SignIn`
+2) Create an instance of `GoogleAuth` and pass `GoogleAuthSettings` to the constructor
+3) Call `GoogleAuth.SignIn`
 4) Create `OnSignIn` callback as the first argument for `GoogleAuth.SignIn` to obtain `UserInfo`
 5) Build and test
 6) Write a review on the Asset Store :)
@@ -121,7 +121,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 * For security reasons Google allows OAuth in trusted browsers only. Requests from embedded browsers (web views) and emulators may be blocked.
 * When using deep linking for **Windows**, `Force Single Instance` should be enabled in `Player Settings`.
 * When using the loopback flow for **Editor and Windows (optional)**, HttpListener is blocking the main thread if `Run In Background` is unset. To avoid this, set `Run In Background` in `Player Settings`.
-* The App Store review team may reject your app with the reason "poor user experience" if you're using `Sign in with Google` as a primary method. Implement [Sign in with Apple](https://docs.unity.com/ugs/manual/authentication/manual/platform-signin-apple) a primary method or implement the functionality to create user accounts inside the app.
+* The App Store review team may reject your app with the reason "poor user experience" if you're using `Sign in with Google` as a primary method. Implement [Sign in with Apple](https://docs.unity.com/ugs/manual/authentication/manual/platform-signin-apple) as a primary method or implement the functionality to create user accounts inside the app.
 
 ### Support
 * [FAQ & Troubleshooting](https://github.com/hippogamesunity/SimpleGoogleSignIn/wiki/FAQ-&-Troubleshooting)
