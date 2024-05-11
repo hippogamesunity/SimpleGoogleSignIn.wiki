@@ -81,9 +81,9 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 
 ### Usage
 1) Check our `Example` scene and C# code of `Example.cs`
-2) Create an instance of `GoogleAuth` and pass `GoogleAuthSettings` to the constructor
-3) Call `GoogleAuth.SignIn`
-4) Create `OnSignIn` callback as the first argument for `GoogleAuth.SignIn` to obtain `UserInfo`
+2) Create an instance of `GoogleAuth`
+3) Call `GoogleAuth.SignIn` or `GoogleAuth.GetAccessToken`
+4) Create `OnSignIn` or `OnGetAccessToken` callbacks
 5) Build and test
 6) Write a review on the Asset Store :)
 
