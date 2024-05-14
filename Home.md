@@ -106,7 +106,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 
 ### Can I trust Authorization Middleware? Is it secure to use a 3rd party service?
 * `Authorization Middleware` can't exchange `code` for `access token` without knowing both `client secret` and `code verifier`. Only the app itself can exchange `code` for `access token`.
-* You can implement your own trusted  `Authorization Middleware`. Please feel free to request ASP.NET source codes from me.
+* You can implement your own trusted  `Authorization Middleware` based on our [source code](https://github.com/hippogamesunity/SimpleSignIn/blob/main/Scripts/OAuthController.cs).
 * You can hire me to setup your own trusted `Authorization Middleware`.
 
 ### Notes
