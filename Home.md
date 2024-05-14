@@ -106,8 +106,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 
 ### Can I trust Authorization Middleware? Is it secure to use a 3rd party service?
 * `Authorization Middleware` can't exchange `code` for `access token` without knowing both `client secret` and `code verifier`. Only the app itself can exchange `code` for `access token`.
-* You can implement your own trusted  `Authorization Middleware` based on our [source code](https://github.com/hippogamesunity/SimpleSignIn/blob/main/Scripts/OAuthController.cs).
-* You can hire me to setup your own trusted `Authorization Middleware`.
+* It's recommended to deploy your own trusted `Authorization Middleware` to handle sensitive data. Please refer to [Authorization Middleware](https://github.com/hippogamesunity/SimpleSignIn/wiki/Authorization-Middleware) article.
 
 ### Notes
 * Google OpenID is not the same as Play Games ID (Google Play Game Services), but they both have the same user email
