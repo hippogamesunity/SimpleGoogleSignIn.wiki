@@ -115,12 +115,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 * Check [Manual cancellation](https://github.com/hippogamesunity/SimpleGoogleSignIn/wiki/Manual-cancellation) if needed
 
 ### Known issues
-* [AndroidManifest.xml workaround for Unity 2022](https://forum.unity.com/threads/deep-linking-in-unity-2022-the-app-is-restarted.1447300/)
-* Some web browsers may block deep links by default (like Samsung Browser). We guaranty support for Google Chrome, Safari and Firefox. Test on another device or browser if redirecting doesn't happen.
-* For security reasons Google allows OAuth in trusted browsers only. We guaranty support for Google Chrome, Safari and Firefox. Requests from embedded browsers (web views) and emulators may be blocked.
-* When using deep linking for **Windows**, `Force Single Instance` should be enabled in `Player Settings`.
-* When using the loopback flow for **Editor and Windows (optional)**, HttpListener is blocking the main thread if `Run In Background` is unset. To avoid this, set `Run In Background` in `Player Settings`.
-* The App Store review team may reject your app with the reason "poor user experience" if you're using `Sign in with Google` as a primary method. Implement [Sign in with Apple](https://docs.unity.com/ugs/manual/authentication/manual/platform-signin-apple) as a primary method or implement the functionality to create user accounts inside the app.
+[Known issues](https://github.com/hippogamesunity/SimpleSignIn/wiki/Known-issues)
 
 ### Support
 * [FAQ & Troubleshooting](https://github.com/hippogamesunity/SimpleGoogleSignIn/wiki/FAQ-&-Troubleshooting)
