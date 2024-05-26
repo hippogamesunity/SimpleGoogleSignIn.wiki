@@ -115,7 +115,7 @@ The asset provides Google sign-in with OAuth 2.0 for Android, iOS, Windows, macO
 * Check [Manual cancellation](https://github.com/hippogamesunity/SimpleGoogleSignIn/wiki/Manual-cancellation) if needed
 
 ### Known issues
-* [Known issues](https://github.com/hippogamesunity/SimpleSignIn/wiki/Known-issues)
+* [Common issues](https://github.com/hippogamesunity/SimpleSignIn/wiki/Common-issues)
 
 ### Support
 * [FAQ & Troubleshooting](https://github.com/hippogamesunity/SimpleGoogleSignIn/wiki/FAQ-&-Troubleshooting)
